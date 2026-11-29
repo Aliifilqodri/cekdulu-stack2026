@@ -1,7 +1,7 @@
 {
   "name": "cekdulu",
   "private": true,
-  "description": "cek dulu, baru berangkat. peta kondisi layanan rt sampai kelurahan dari laporan warga.",
+  "description": "Know before you go: a live map of local public services, from RT to kelurahan, powered by residents' reports.",
   "workspaces": [
     "apps/*",
     "packages/*"
