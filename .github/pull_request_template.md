@@ -1,7 +1,7 @@
-**ngapain aja:**
+**What changed:**
 
-**tugas no:**
+**Task no.:**
 
-**cara ngetes:**
+**How to test:**
 
-**pake ai?** (kalau iya, buat apa)
+**AI used?** (if yes, what for)
