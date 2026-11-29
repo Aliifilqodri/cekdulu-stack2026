@@ -1,41 +1,46 @@
-# bot wa (`@cekdulu/bot`)
+# WhatsApp bot (`@cekdulu/bot`)
 
-Service WhatsApp Bot Gateway untuk **cekdulu** dengan session state Redis (TTL 15 menit / 900 detik) dan dukungan multi-adapter (`simulation`, `cloud_api`, `multi_device`).
+The WhatsApp gateway for CekDulu. Conversation state lives in Redis (15-minute TTL), and the bot can run on several adapters: `simulation`, `cloud_api`, `multi_device` and `baileys`.
 
-## Alur Percakapan
-1. **Menu 1 / `CEK` / Share Live Location**: Cari lokasi berdasarkan nama atau koordinat GPS → balasan status buka/tutup, antrean, blanko, update terakhir, jadwal RT, dan syarat dokumen.
-2. **Menu 2 / `LAPOR`**: Pilih lokasi → pilih kondisi (`1..6`) → pilih estimasi antrean (`< 5`, `5-15`, `15-30`, `> 30`) + catatan opsional → kirim ke `POST /api/v1/reports` (`source_channel: 'wa_bot'`).
-3. **Pengurus RT (`JADWAL RT` / `ATUR SLOT`)**: Validasi nomor terdaftar aktif di `rt_officials` → atur jam tanda tangan hari ini (`19.00-20.30`), tandai libur (`is_available = FALSE`), atau jawab pertanyaan warga.
+## Conversation flows
 
-## Cara Menjalankan
+1. **Menu 1 / `CEK` / share live location**: find a place by name or GPS location. The bot replies with whether it's open, the queue, blank card stock, the latest update, RT signing hours and required documents.
+2. **Menu 2 / `LAPOR`** (report): pick a place → pick a condition (`1..6`) → pick a queue estimate (`< 5`, `5-15`, `15-30`, `> 30`) and add an optional note → sent to `POST /api/v1/reports` with `source_channel: 'wa_bot'`.
+3. **RT officials (`JADWAL RT` / `ATUR SLOT`)**: the number must be an active entry in `rt_officials`. Officials can set today's signing hours (e.g. `19.00-20.30`), mark the day off (`is_available = FALSE`) or answer residents' questions.
+
+Commands and replies are in Indonesian, since that's what our users speak.
+
+## Running it
+
 ```bash
-# Jalankan backend API terlebih dahulu
+# start the API first
 npm run dev:api
 
-# Di terminal terpisah, jalankan bot gateway (port 4001)
+# then, in another terminal, start the bot (port 4001)
 npm run dev:bot
 
-# Atau chat interaktif di terminal (simulasi warga / pengurus RT)
+# or chat with it right in the terminal (as a resident or an RT official)
 npm run sim -w @cekdulu/bot
 ```
 
-Endpoint simulasi HTTP untuk demo:
+HTTP endpoint for quick demos:
+
 ```bash
 curl -X POST http://localhost:4001/webhook/simulate \
   -H "Content-Type: application/json" \
   -d '{"fromPhone":"081200000003","text":"Cek Kebon Jeruk"}'
 ```
 
-## Nyambung ke WhatsApp asli (buat demo)
+## Connecting to real WhatsApp (for demos)
 
-Pakai mode `baileys`: bot login ke nomor WA demo lewat scan QR, kayak WhatsApp Web.
+Use `baileys` mode: the bot signs in to a demo WhatsApp number by scanning a QR code, just like WhatsApp Web.
 
-1. Siapin **nomor WA khusus demo** (jangan nomor pribadi, ada risiko diblokir WhatsApp kalau dipakai bot).
-2. Di `.env` isi `WA_GATEWAY_MODE=baileys`.
-3. Jalanin API dulu (`npm run dev:api`), terus bot (`npm run dev:bot`).
-4. QR muncul di terminal. Buka WhatsApp di HP nomor demo > **Perangkat tertaut** > **Tautkan perangkat**, scan QR-nya.
-5. Kalau muncul `Tersambung ke WhatsApp`, coba chat nomor demo itu dari HP lain: ketik `menu`.
+1. Get a **dedicated demo number**. Don't use a personal number, since WhatsApp may ban numbers used by bots.
+2. Set `WA_GATEWAY_MODE=baileys` in `.env`.
+3. Start the API (`npm run dev:api`), then the bot (`npm run dev:bot`).
+4. A QR code appears in the terminal. On the demo phone, open WhatsApp > **Linked devices** > **Link a device** and scan it.
+5. Once you see `Tersambung ke WhatsApp`, message the demo number from another phone and type `menu`.
 
-Sesi login disimpan di `apps/bot/sessions/` (udah masuk `.gitignore`, **jangan di-commit**). Kalau mau ganti nomor, hapus folder itu terus jalanin ulang.
+The login session is stored in `apps/bot/sessions/` (already in `.gitignore`, **never commit it**). To switch numbers, delete that folder and start the bot again.
 
-Catatan: Baileys itu library nggak resmi. Buat demo lomba aman, tapi buat produksi tetap pakai `cloud_api` (WhatsApp Cloud API resmi).
+**Note:** Baileys is an unofficial library. It's fine for a competition demo, but production should use `cloud_api` (the official WhatsApp Cloud API).
