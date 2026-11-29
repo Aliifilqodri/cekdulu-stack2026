@@ -1,11 +1,11 @@
 ---
 name: bug
-about: ada yang rusak
+about: something is broken
 labels: bug
 ---
 
-**apa yang kejadian:**
+**What happened:**
 
-**harusnya gimana:**
+**What should happen:**
 
-**cara bikin ulang:**
+**Steps to reproduce:**

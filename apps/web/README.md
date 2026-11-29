@@ -1,10 +1,21 @@
-# web
+# web (Next.js 14 + Leaflet)
 
-next.js + peta. mulai dari sini:
+The CekDulu web app, built mobile-first so residents can use it straight from their phone browser.
+
+## What's inside
+
+- **Map** (React Leaflet + OpenStreetMap): service locations with status pins, category filters and live updates over Socket.IO
+- **Location details**: opening hours, current conditions, required documents and resident Q&A
+- **Reports**: WhatsApp number login (OTP) and a quick condition report form
+- **History & profile**: your reports, Trusted Reporter progress and watched locations
+- **RT official panel**: shown to users with the `pengurus_rt` role
+
+## Running it
+
+Start the API first (`npm run dev:api`), then from the repo root:
 
 ```bash
-cd apps/web
-npx create-next-app@14 . --ts --app --eslint --src-dir=false --import-alias "@/*"
+npm run dev:web
 ```
 
-pic: alip
+Open [http://localhost:3000](http://localhost:3000). The app talks to the API at `NEXT_PUBLIC_API_URL` (defaults to `http://localhost:4000`).

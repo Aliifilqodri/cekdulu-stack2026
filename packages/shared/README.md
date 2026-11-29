@@ -1,3 +1,3 @@
 # shared
 
-kode yang dipake web sama bot, misalnya daftar status (buka/antre/tutup) dan logika konfirmasi 2-3 laporan.
+Code used by both the web app and the bot, such as the list of statuses (open / queue / closed) and the report confirmation logic.
