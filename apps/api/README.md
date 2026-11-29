@@ -1,19 +1,21 @@
-# api (express.js + mikro-orm + redis + socket.io)
+# api (Express + MikroORM + Redis + Socket.IO)
 
-Backend utama **cekdulu** yang melayani aplikasi Web (`apps/web`) dan WhatsApp Bot (`apps/bot`).
+The main CekDulu backend. It serves both the web app (`apps/web`) and the WhatsApp bot (`apps/bot`).
 
-## cara menjalankan
+## Running it
 
-1. Salin `.env.example` di root repo menjadi `.env`, lalu sesuaikan `DATABASE_URL` dan `REDIS_URL`.
-2. Terapkan skema database dan data demo (opsional):
+1. Copy `.env.example` in the repo root to `.env`, then set `DATABASE_URL` and `REDIS_URL`.
+2. Create the database schema and, optionally, load the demo data:
    ```bash
    npm run db:sql
    npm run db:seed
    ```
-3. Jalankan server development:
+3. Start the development server:
    ```bash
    npm run dev:api
    ```
-   - Server API: `http://localhost:4000/api/v1/health`
+   - Health check: `http://localhost:4000/api/v1/health`
    - Swagger UI: `http://localhost:4000/api/docs`
    - OpenAPI JSON: `http://localhost:4000/api/docs.json`
+
+The full endpoint list is in [`docs/api.md`](../../docs/api.md).
