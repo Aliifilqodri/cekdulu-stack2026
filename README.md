@@ -70,7 +70,7 @@ AI assistance (as required by the STACK 2026 handbook): the UI/UX was designed b
 
 | Name | Role |
 |---|---|
-| Moh. Aliiffil Qodri Vanoza Araby (Alip) | Team lead, full-stack developer, UI/UX designer |
+| Moh. Aliiffil Qodri Vanoza Araby (Vanoel) | Team lead, full-stack developer, UI/UX designer |
 | Rafi Ikhwan Purnama | Backend & WhatsApp bot engineer |
 | Jordan Steven | Research, user validation, proposal |
 | Inggriani Sudirman | Demo video, administration |
