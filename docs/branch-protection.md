@@ -1,10 +1,10 @@
-# pasang proteksi branch
+# Setting up branch protection
 
-github: **settings → branches → add rule**, isi `main`:
+On GitHub: **Settings → Branches → Add rule**, for `main`:
 
-- centang *require a pull request before merging* (approval 1)
-- force push sama delete biarin mati
+- tick *Require a pull request before merging* (1 approval)
+- leave force pushes and deletions disabled
 
-ngundang tim: **settings → collaborators**, role *write*.
+To invite the team: **Settings → Collaborators**, with the *Write* role.
 
-kalau repo private di akun gratis, fitur ini nggak ada. jadiin public aja.
+Private repos on a free account don't have this feature, so keep the repo public.
