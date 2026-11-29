@@ -1,11 +1,11 @@
 ---
-name: tugas
-about: satu tugas dari daftar pembagian
-labels: tugas
+name: task
+about: one task from the task list
+labels: task
 ---
 
-**no tugas:**
-**pic:**
-**tenggat:**
+**Task no.:**
+**Owner:**
+**Due:**
 
-**yang harus jadi:**
+**Definition of done:**
