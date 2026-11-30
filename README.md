@@ -64,7 +64,13 @@ In development mode the OTP code is also shown on screen (`devOtp`) so the flow 
 
 Main libraries: Next.js, React Leaflet + OpenStreetMap, Express, Socket.IO, MikroORM, PostgreSQL, Redis (ioredis), Baileys.
 
-AI assistance (as required by the STACK 2026 handbook): the UI/UX was designed by our team in Figma. We used Claude (Anthropic) for design feedback and suggestions, to set up the initial repository structure, to help build the WhatsApp bot's Baileys adapter and bot replies, to debug the database connection, and to help prepare some demo video assets. The app flow, features, design direction and technical decisions are ours, and every AI output was reviewed and revised by the team.
+AI assistance (as required by the STACK 2026 handbook). The UI/UX was designed by our team in Figma. The app flow, features, design direction and technical decisions are ours, and every AI output was reviewed and revised by the team.
+
+| Tool | Used for | How we checked it |
+|---|---|---|
+| Google Gemini | Restructuring the proposal sections to match the STACK 2026 guidelines, refining English, drafting technical flow descriptions | Statistics, survey counts, roles and system details were cross-checked against our survey dataset and this codebase |
+| Claude (Anthropic) | Design feedback and suggestions, initial repository structure, the WhatsApp bot's Baileys adapter and bot replies, debugging the database connection, some demo video assets | Screens were designed and finalised by the team in Figma; code was reviewed, tested end to end on the live demo and merged by the team |
+| Canva AI | Illustration and animation assets (silhouette character scenes) for the problem segment of the demo video | Used only as illustrative visuals, not to show product features; script, narration, product footage and final editing were done by the team |
 
 ## Team
 
